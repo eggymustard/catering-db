@@ -1,0 +1,8 @@
+module com.example.cateringdb {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+
+    opens com.example.cateringdb to javafx.fxml;
+    exports com.example.cateringdb;
+}
