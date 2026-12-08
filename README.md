@@ -24,8 +24,16 @@ Java del sistema y aun así compilar con 21:
 El script busca un JDK 21, escribe `~/.m2/toolchains.xml` y verifica que el proyecto compile. Si tu JDK 21 está en una
 ruta no habitual: `JAVA_HOME_21=/ruta/jdk-21 ./scripts/preparar-jdk21.sh`.
 
+No hace falta ejecutarlo a mano: `verificar.sh` y `ejecutar.sh` lo llaman solos cuando detectan que el toolchain falta.
+
 En **IntelliJ IDEA** además hay que fijar el SDK del proyecto en 21: `File > Project Structure > Project SDK`.
 Si no se declara el toolchain, el build falla con `[ERROR] Required toolchain: jdk [ version='21' ]`.
+
+### Si IntelliJ deja de reconocer el repositorio
+
+Tras un `pull` puede ocurrir que el panel de Git muestre "No structure" y ofrezca "Create Git repository".
+**No pulses ese botón**: crearía un repositorio nuevo dentro de la carpeta. La solución es cerrar el proyecto,
+borrar la carpeta `.idea/` y volver a abrirlo; IntelliJ la regenera y detecta el `.git` existente.
 
 ## Compilar y ejecutar
 
