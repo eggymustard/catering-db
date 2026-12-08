@@ -5,10 +5,9 @@ target/
 .kotlin
 
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+# La configuracion del IDE es de cada integrante, no del proyecto:
+# rutas absolutas y SDK propios rompen al companero al hacer pull.
+.idea/
 *.iws
 *.iml
 *.ipr
