@@ -1,81 +1,118 @@
 # Flujo de trabajo en Git
 
-Proyecto de **dos integrantes**. Todo el trabajo se hace directo en `main`, sin ramas intermedias.
+Proyecto de **dos integrantes**. Ramas cortas, y `main` siempre funcionando.
 
-La regla que sostiene todo: **`main` siempre tiene que compilar y arrancar.** Un commit roto en `main` bloquea al compañero.
+## La regla que sostiene todo
 
-## Ciclo de una tarea
+**`main` compila y arranca siempre.** Nada llega a `main` sin pasar `./scripts/verificar.sh` en verde.
 
-1. **Antes de empezar:** `git pull` (para no trabajar sobre una versión vieja).
-2. Escribir el código.
-3. **Antes de subir:** `./scripts/verificar.sh` y esperar `OK`.
-4. `git add` + `git commit`.
-5. `git push`.
+Si esa regla se rompe, el otro integrante se queda sin poder trabajar. Todo lo demás de este documento existe
+para sostenerla.
 
-Ese es el ciclo completo. No hay pasos ocultos.
+## Ramas
+
+Una rama corta por tarea, siempre desde `main` actualizado:
+
+```bash
+git switch main
+git pull
+git switch -c feat/13-servicio-banqueteria
+```
+
+El nombre lleva el número de issue cuando lo hay. Lo importante no es el nombre sino la duración: **horas o días,
+nunca semanas**. Una rama que vive dos semanas es un conflicto garantizado.
+
+## Ciclo completo
+
+1. Actualizar `main` y crear la rama (comandos de arriba).
+2. Trabajar y commitear.
+3. Pasar `./scripts/verificar.sh`.
+4. Subir la rama: `git push -u origin feat/13-servicio-banqueteria`.
+5. Fusionar cuando esté verde (siguiente sección).
+6. Borrar la rama, local y en GitHub.
+
+## Fusionar
+
+Sin Pull Request, para cambios pequeños:
+
+```bash
+git switch main
+git pull
+git merge feat/13-servicio-banqueteria
+./scripts/verificar.sh
+git push
+git branch -d feat/13-servicio-banqueteria
+```
+
+El paso que no se puede saltar es el `verificar.sh` **después** del merge. Es el que confirma que la combinación de
+los dos trabajos sigue en pie, no solo cada uno por su lado.
+
+## Pull Request: opcional
+
+- **Con PR** cuando el cambio es grande o toca archivos delicados: `pom.xml`, `module-info.java`, `.idea/`.
+- **Sin PR** cuando es pequeño y claro: una clase nueva del modelo, un mensaje, un documento.
+
+La revisión del compañero sigue siendo valiosa, pero ya no es obligatoria para cada línea. Es una decisión de criterio,
+no un trámite.
 
 ## Antes de cada push
 
 - `./scripts/verificar.sh` en verde.
 - `git status` sin archivos del IDE ni `target/`.
-- Que el commit trate de una sola cosa.
+- Un commit, un cambio con sentido.
 
-Si el script da rojo, **no se sube**: se arregla primero.
+## Commits triviales
 
-## Qué verifica el script
+No subas cambios de espacios, saltos de línea o formato suelto. Generan commits que no explican nada y merges
+innecesarios, y ensucian el historial justo cuando hay que revisarlo.
 
-`scripts/verificar.sh` hace dos comprobaciones, porque una sola no basta:
-
-| Comprobación | Qué atrapa |
-| --- | --- |
-| `mvn clean compile` | errores de sintaxis, clases faltantes, el módulo mal configurado |
-| validación del descriptor de módulo | paquetes declarados en `module-info` que no existen |
-
-La segunda existe porque la primera no siempre avisa: `javac` puede dar solo una advertencia y la aplicación falla al arrancar.
+Si el cambio es real, va con su commit. Si no es un cambio, no va.
 
 ## Formato de los commits
 
-Impersonal, describiendo qué le pasó al código. Sin prefijos.
+Impersonal, describiendo qué le pasó al código:
 
 ```
-se creó la clase TipoMenu con precio por tiempo
+se creó la clase ServicioBanqueteria
 se corrigió el mensaje de error en EstadoServicio
-se agregó la jerarquía Cliente
+se agregó la verificación previa al push
 ```
 
-El cuerpo, si hace falta, explica el porqué. Al final se cierra la issue:
-
-```
-Closes #12
-```
-
-Cerrar la issue desde el commit mantiene el tablero al día sin trabajo extra.
+El cuerpo explica el porqué cuando hace falta. Al final, `Closes #13` para cerrar la issue al fusionar.
 
 ## Si algo se rompe
 
 ```bash
-git log --oneline          # encontrar el commit que rompió
-git revert <sha>            # crear el commit que lo deshace
+git log --oneline
+git revert <sha>
 ```
 
-`git revert` deshace sin borrar historia, así que es seguro. Lo que **no** se hace es `git reset --hard` seguido de `push --force`: eso reescribe lo que el compañero ya tiene y le rompe su copia.
+`git revert` deshace sin borrar historia. Nunca `reset --hard` seguido de `push --force`: eso reescribe lo que el
+compañero ya tiene.
 
-## Coordinación entre dos
+## Si el merge tiene conflictos
 
-Al no haber ramas aisladas, el riesgo es que los dos toquen lo mismo al mismo tiempo. Tres hábitos lo evitan:
+Se resuelven **en la rama**, no en `main`:
 
-- Avisar en el chat qué archivo se va a tocar antes de empezar.
-- `git pull` seguido, sobre todo al retomar el trabajo.
-- Si hay que tocar un archivo que el otro está editando, esperar.
+```bash
+git switch feat/13-servicio-banqueteria
+git merge main
+# resolver conflictos, guardar
+git add .
+git commit
+./scripts/verificar.sh
+```
 
-La regla práctica: **si empujas y git te rechaza porque hay commits nuevos, haz `git pull` y vuelve a empujar.** Nunca resuelvas el conflicto borrando.
+## Qué se versiona y qué no
 
-## Qué no se versiona
+| Se versiona | No se versiona |
+| --- | --- |
+| `src/`, `pom.xml`, `scripts/`, `docs/` | `target/` |
+| `.idea/vcs.xml`, `.idea/misc.xml`, `.idea/encodings.xml` | `.idea/workspace.xml`, `compiler.xml`, `jarRepositories.xml` |
 
-- `.idea/`, `*.iml` (configuración del IDE de cada equipo).
-- `target/` (salida de compilación).
-- Credenciales reales de MySQL: en `ConexionBD` van valores de ejemplo.
+La configuración del IDE se versiona a propósito: contiene el vínculo con Git y el JDK del proyecto. Sin ella, el
+proyecto deja de abrir bien en el otro equipo. Lo personal de cada uno queda fuera.
 
 ## Requisitos de JDK
 
-Ver el `README.md`. En resumen: JDK 21 y, la primera vez en cada equipo, `./scripts/preparar-jdk21.sh`.
+Ver el `README.md`. En resumen: JDK 21, y `./scripts/reparar-entorno.sh` deja todo listo en un equipo nuevo.
