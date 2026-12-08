@@ -29,11 +29,16 @@ No hace falta ejecutarlo a mano: `verificar.sh` y `ejecutar.sh` lo llaman solos 
 En **IntelliJ IDEA** además hay que fijar el SDK del proyecto en 21: `File > Project Structure > Project SDK`.
 Si no se declara el toolchain, el build falla con `[ERROR] Required toolchain: jdk [ version='21' ]`.
 
-### Si IntelliJ deja de reconocer el repositorio
+### Configuración del IDE
 
-Tras un `pull` puede ocurrir que el panel de Git muestre "No structure" y ofrezca "Create Git repository".
-**No pulses ese botón**: crearía un repositorio nuevo dentro de la carpeta. La solución es cerrar el proyecto,
-borrar la carpeta `.idea/` y volver a abrirlo; IntelliJ la regenera y detecta el `.git` existente.
+La carpeta `.idea/` **sí se versiona**, a propósito. Contiene el vínculo del proyecto con Git (`vcs.xml`) y el JDK con
+el que se abre (`misc.xml`, que apunta a `21`). Gracias a eso, al clonar o actualizar el proyecto en otro equipo,
+IntelliJ abre con la configuración correcta y no hay que rehacerla.
+
+Lo que no se versiona es lo personal de cada uno: `workspace.xml`, `compiler.xml` y `jarRepositories.xml`.
+
+Si tras un `pull` el panel de Git mostrara "No structure", o IntelliJ dijera que no hay JDK, cierra y reabre el
+proyecto. Si aun así pide un SDK, verifica que el JDK 21 esté instalado en ese equipo.
 
 ### Equipo nuevo, o algo deja de funcionar
 
