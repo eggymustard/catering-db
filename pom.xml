@@ -48,6 +48,27 @@
   <build>
     <plugins>
       <plugin>
+        <!-- Ancla la compilacion a un JDK 21 real, aunque "mvn" corra sobre otro Java.
+             Requiere declarar ese JDK en ~/.m2/toolchains.xml (ver README). -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-toolchains-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>toolchain</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <toolchains>
+            <jdk>
+              <version>21</version>
+            </jdk>
+          </toolchains>
+        </configuration>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>

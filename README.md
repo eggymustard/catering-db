@@ -3,3 +3,38 @@
 Aplicación de escritorio en JavaFX para gestionar servicios de banquetería (cóctel, buffet y menú servido): registro,
 búsqueda, edición y eliminación de servicios, cálculo de costos y seguimiento de estados. Arquitectura MVC con patrón
 DAO/Repository y persistencia en MySQL.
+
+## Requisitos
+
+| Herramienta | Versión | Nota |
+| --- | --- | --- |
+| JDK | **21** | El código usa Java 21 (`pom.xml`); con 17 no compila |
+| Maven | 3.9+ | O usa el wrapper incluido: `./mvnw` |
+| MySQL | 8.0+ | Requerido a partir de la issue #1 (ConexionBD) |
+
+### Dejar Java listo (una sola vez por equipo)
+
+El proyecto se ancla a un JDK 21 real mediante un *toolchain* de Maven, así que `mvn` puede correr sobre otro
+Java del sistema y aun así compilar con 21:
+
+```bash
+./scripts/preparar-jdk21.sh
+```
+
+El script busca un JDK 21, escribe `~/.m2/toolchains.xml` y verifica que el proyecto compile. Si tu JDK 21 está en una
+ruta no habitual: `JAVA_HOME_21=/ruta/jdk-21 ./scripts/preparar-jdk21.sh`.
+
+En **IntelliJ IDEA** además hay que fijar el SDK del proyecto en 21: `File > Project Structure > Project SDK`.
+Si no se declara el toolchain, el build falla con `[ERROR] Required toolchain: jdk [ version='21' ]`.
+
+## Compilar y ejecutar
+
+```bash
+mvn clean compile        # compilar
+mvn javafx:run           # abrir la aplicación
+```
+
+## Flujo de trabajo
+
+Cada tarea se hace en su propia rama y se integra con Pull Request revisado por el otro integrante.
+Convenciones de ramas, commits y PR en [docs/flujo-git.md](docs/flujo-git.md).
