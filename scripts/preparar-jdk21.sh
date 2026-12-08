@@ -1,16 +1,10 @@
 #!/usr/bin/env bash
-#
-# Declara un JDK 21 local en ~/.m2/toolchains.xml para que Maven compile
-# este proyecto aunque "mvn" corra sobre otro Java del sistema.
-# Uso: ./scripts/preparar-jdk21.sh
-#
 set -euo pipefail
 
 TOOLCHAINS="${HOME}/.m2/toolchains.xml"
 
 verificar() {
   [ -x "$1/bin/javac" ] || return 1
-  # El archivo "release" trae JAVA_VERSION="21.x" en JDK 9+
   grep -q '^JAVA_VERSION="21' "$1/release" 2>/dev/null
 }
 
