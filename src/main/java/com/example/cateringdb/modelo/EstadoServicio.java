@@ -32,7 +32,7 @@ public class EstadoServicio {
         }
         if (esUltimo(estado))
         {
-            throw new IllegalArgumentException("El servicio ya esta " + estado + "y no puede avanzar.");
+            throw new IllegalArgumentException("El servicio ya está " + estado + " y no puede avanzar.");
         }
         return ORDEN.get(posicion + 1);
     }
