@@ -12,12 +12,10 @@ public abstract class Cliente {
         setCorreo(correo);
     }
 
-    // ---- Métodos abstractos: cada hijo los escribe a su manera ----
     public abstract String getNombreParaMostrar();
 
     public abstract int getPlazoPagoDias();
 
-    // ---- Getters ----
     public String getRut() {
         return rut;
     }
@@ -30,7 +28,6 @@ public abstract class Cliente {
         return correo;
     }
 
-    // ---- Setters con validación ----
     private void setRut(String rut) {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT es obligatorio.");
@@ -61,7 +58,6 @@ public abstract class Cliente {
         this.correo = correo.trim().toLowerCase();
     }
 
-    // ---- Cálculo del dígito verificador (módulo 11) ----
     private static char calcularDigitoVerificador(String numero) {
         int suma = 0;
         int multiplicador = 2;
