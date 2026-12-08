@@ -35,6 +35,18 @@ Tras un `pull` puede ocurrir que el panel de Git muestre "No structure" y ofrezc
 **No pulses ese botón**: crearía un repositorio nuevo dentro de la carpeta. La solución es cerrar el proyecto,
 borrar la carpeta `.idea/` y volver a abrirlo; IntelliJ la regenera y detecta el `.git` existente.
 
+### Equipo nuevo, o algo deja de funcionar
+
+Un solo comando repara el entorno completo:
+
+```bash
+./scripts/reparar-entorno.sh
+```
+
+Configura el JDK 21, recrea `.idea/vcs.xml` si falta y comprueba que el proyecto compile y arranque.
+Es lo primero que hay que ejecutar después de clonar el repositorio en otro computador, o cuando algo
+deje de andar sin explicación.
+
 ## Compilar y ejecutar
 
 ```bash
