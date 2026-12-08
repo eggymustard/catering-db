@@ -30,9 +30,13 @@ Si no se declara el toolchain, el build falla con `[ERROR] Required toolchain: j
 ## Compilar y ejecutar
 
 ```bash
-mvn clean compile        # compilar
-mvn javafx:run           # abrir la aplicación
+./scripts/verificar.sh
+./scripts/ejecutar.sh
 ```
+
+El primero compila y valida que el proyecto pueda arrancar; el segundo abre la aplicación.
+
+También se puede usar Maven directamente: `mvn clean compile` funciona en cualquier equipo gracias al toolchain, pero `mvn javafx:run` necesita que `JAVA_HOME` apunte a un JDK 21, porque el plugin de JavaFX ejecuta con el Java de Maven y no con el del toolchain. El script resuelve eso por su cuenta.
 
 ## Flujo de trabajo
 
