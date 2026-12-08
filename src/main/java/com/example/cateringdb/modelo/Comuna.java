@@ -4,15 +4,15 @@ import java.util.List;
 
 public class Comuna {
 
-    public static final String SANTIAGO = "Santiago";
-    public static final String PROVIDENCIA = "Providencia";
-    public static final String NUNOA = "Ñuñoa";
-    public static final String LAS_CONDES = "Las Condes";
-    public static final String MAIPU = "Maipú";
-    public static final String LA_FLORIDA = "La Florida";
+    public static final String VINA_DEL_MAR = "Viña del Mar";
+    public static final String VALPARAISO = "Valparaíso";
+    public static final String CONCON = "Concón";
+    public static final String QUILPUE = "Quilpué";
+    public static final String VILLA_ALEMANA = "Villa Alemana";
+    public static final String LIMACHE = "Limache";
 
     public static final List<String> TODAS =
-            List.of(SANTIAGO, PROVIDENCIA, NUNOA, LAS_CONDES, MAIPU, LA_FLORIDA);
+            List.of(VINA_DEL_MAR, VALPARAISO, CONCON, QUILPUE, VILLA_ALEMANA, LIMACHE);
 
     private Comuna() {
     }
