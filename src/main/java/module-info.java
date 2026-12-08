@@ -4,5 +4,6 @@ module com.example.cateringdb {
 
 
     opens com.example.cateringdb to javafx.fxml;
+    opens com.example.cateringdb.controller to javafx.fxml;
     exports com.example.cateringdb;
 }
