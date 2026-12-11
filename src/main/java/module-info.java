@@ -1,6 +1,7 @@
 module com.example.cateringdb {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens com.example.cateringdb to javafx.fxml;
