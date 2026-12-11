@@ -32,6 +32,7 @@ public class FormularioServicioController {
     private static final String PERSONA = "Persona";
     private static final String EMPRESA = "Empresa";
 
+    @FXML private Label lblTituloFormulario;
     @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private CheckBox chkClienteNuevo;
     @FXML private ComboBox<String> cmbTipoCliente;
@@ -48,6 +49,7 @@ public class FormularioServicioController {
     @FXML private DatePicker dpFechaEvento;
     @FXML private TextField txtInvitados;
     @FXML private ComboBox<String> cmbComuna;
+    @FXML private Label lblEstado;
 
     @FXML private GridPane panelCoctel;
     @FXML private TextField txtBocados;
@@ -88,6 +90,33 @@ public class FormularioServicioController {
         this.repoClientes = repoClientes;
         this.servicioAEditar = servicioAEditar;
         cmbCliente.setItems(repoClientes.getClientes());
+        if (servicioAEditar != null) {
+            cargarDatos(servicioAEditar);
+        }
+    }
+
+    private void cargarDatos(ServicioBanqueteria s) {
+        lblTituloFormulario.setText("Editar servicio " + s.getCodigo());
+        cmbCliente.setValue(s.getCliente());
+        cmbTipo.setValue(s.getTipo());
+        cmbTipo.setDisable(true);
+        txtCodigo.setText(s.getCodigo());
+        txtCodigo.setDisable(true);
+        dpFechaEvento.setValue(s.getFechaEvento());
+        txtInvitados.setText(String.valueOf(s.getCantidadInvitados()));
+        cmbComuna.setValue(s.getComuna());
+        lblEstado.setText(s.getEstado());
+
+        if (s instanceof Coctel coctel) {
+            txtBocados.setText(String.valueOf(coctel.getBocadosPorPersona()));
+            cmbTipoBocado.setValue(coctel.getTipoBocado());
+        } else if (s instanceof Buffet buffet) {
+            txtEstaciones.setText(String.valueOf(buffet.getCantidadEstaciones()));
+            chkPostres.setSelected(buffet.isIncluyePostres());
+        } else if (s instanceof MenuServido menu) {
+            txtTiempos.setText(String.valueOf(menu.getCantidadTiempos()));
+            cmbTipoMenu.setValue(menu.getTipoMenu());
+        }
     }
 
     private void habilitarDatosDelTipo(String tipo) {
@@ -124,7 +153,11 @@ public class FormularioServicioController {
             if (chkClienteNuevo.isSelected()) {
                 repoClientes.agregar(cliente);
             }
-            repoServicios.agregar(servicio);
+            if (servicioAEditar == null) {
+                repoServicios.agregar(servicio);
+            } else {
+                repoServicios.actualizar(servicio);
+            }
             cerrar();
         } catch (IllegalArgumentException e) {
             mostrarError("Revisa los datos", e.getMessage());
@@ -158,14 +191,31 @@ public class FormularioServicioController {
         int invitados = leerEntero(txtInvitados, "Invitados");
         String comuna = cmbComuna.getValue();
 
+        if (servicioAEditar == null) {
+            if (TipoServicio.COCTEL.equals(tipo)) {
+                return new Coctel(codigo, fecha, invitados, comuna, cliente,
+                        leerEntero(txtBocados, "Bocados por persona"), cmbTipoBocado.getValue());
+            } else if (TipoServicio.BUFFET.equals(tipo)) {
+                return new Buffet(codigo, fecha, invitados, comuna, cliente,
+                        leerEntero(txtEstaciones, "Estaciones"), chkPostres.isSelected());
+            }
+            return new MenuServido(codigo, fecha, invitados, comuna, cliente,
+                    leerEntero(txtTiempos, "Cantidad de tiempos"), cmbTipoMenu.getValue());
+        }
+
+        if (fecha != null && !fecha.equals(servicioAEditar.getFechaEvento()) && fecha.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La nueva fecha del evento no puede ser anterior a hoy.");
+        }
+
+        String estado = servicioAEditar.getEstado();
         if (TipoServicio.COCTEL.equals(tipo)) {
-            return new Coctel(codigo, fecha, invitados, comuna, cliente,
+            return new Coctel(codigo, fecha, invitados, comuna, cliente, estado,
                     leerEntero(txtBocados, "Bocados por persona"), cmbTipoBocado.getValue());
         } else if (TipoServicio.BUFFET.equals(tipo)) {
-            return new Buffet(codigo, fecha, invitados, comuna, cliente,
+            return new Buffet(codigo, fecha, invitados, comuna, cliente, estado,
                     leerEntero(txtEstaciones, "Estaciones"), chkPostres.isSelected());
         }
-        return new MenuServido(codigo, fecha, invitados, comuna, cliente,
+        return new MenuServido(codigo, fecha, invitados, comuna, cliente, estado,
                 leerEntero(txtTiempos, "Cantidad de tiempos"), cmbTipoMenu.getValue());
     }
 
