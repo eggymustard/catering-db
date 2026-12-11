@@ -96,6 +96,25 @@ public class PrincipalController {
         ventana.showAndWait();
     }
 
+    @FXML
+    private void onEditar() throws IOException {
+        ServicioBanqueteria seleccionado = tblServicios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAviso("Selecciona un servicio de la tabla para editarlo.");
+            return;
+        }
+        FXMLLoader loader = new FXMLLoader(
+                PrincipalController.class.getResource("/com/example/cateringdb/formulario-servicio.fxml"));
+        Scene escena = new Scene(loader.load());
+        FormularioServicioController controlador = loader.getController();
+        controlador.inicializar(repoServicios, repoClientes, seleccionado);
+        Stage ventana = new Stage();
+        ventana.setTitle("Editar servicio");
+        ventana.setScene(escena);
+        ventana.initModality(Modality.APPLICATION_MODAL);
+        ventana.showAndWait();
+    }
+
     static String formatearPesos(int monto) {
         return "$" + String.format("%,d", monto).replace(',', '.');
     }

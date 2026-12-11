@@ -97,7 +97,7 @@
                   <Label fx:id="lblTotal" styleClass="indicador-valor" text="\$0" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" text="Avanzar estado" />
-                  <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar" />
+                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="Editar" />
                   <Button fx:id="btnEliminar" mnemonicParsing="false" styleClass="btn-peligro"
                           text="Eliminar" />
                </children>
