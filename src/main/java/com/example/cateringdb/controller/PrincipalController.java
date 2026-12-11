@@ -86,9 +86,12 @@ public class PrincipalController {
     private void onNuevo() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 PrincipalController.class.getResource("/com/example/cateringdb/formulario-servicio.fxml"));
+        Scene escena = new Scene(loader.load());
+        FormularioServicioController controlador = loader.getController();
+        controlador.inicializar(repoServicios, repoClientes, null);
         Stage ventana = new Stage();
         ventana.setTitle("Registrar servicio");
-        ventana.setScene(new Scene(loader.load()));
+        ventana.setScene(escena);
         ventana.initModality(Modality.APPLICATION_MODAL);
         ventana.showAndWait();
     }
