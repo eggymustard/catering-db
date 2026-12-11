@@ -1,18 +1,86 @@
 package com.example.cateringdb.controller;
 
+import com.example.cateringdb.dao.ClienteJdbcDAO;
+import com.example.cateringdb.dao.PersistenciaException;
+import com.example.cateringdb.dao.ServicioJdbcDAO;
+import com.example.cateringdb.modelo.ConGarzones;
+import com.example.cateringdb.modelo.ServicioBanqueteria;
+import com.example.cateringdb.repository.ClienteRepository;
+import com.example.cateringdb.repository.ServicioRepository;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 
-/**
- * Controlador de la pantalla principal (principal.fxml).
- * Por ahora solo conecta la vista y abre el formulario con el botón "+ Nuevo servicio".
- */
 public class PrincipalController {
+
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+    @FXML private TableView<ServicioBanqueteria> tblServicios;
+    @FXML private TableColumn<ServicioBanqueteria, String> colCodigo;
+    @FXML private TableColumn<ServicioBanqueteria, String> colTipo;
+    @FXML private TableColumn<ServicioBanqueteria, String> colCliente;
+    @FXML private TableColumn<ServicioBanqueteria, String> colRut;
+    @FXML private TableColumn<ServicioBanqueteria, String> colFecha;
+    @FXML private TableColumn<ServicioBanqueteria, String> colInvitados;
+    @FXML private TableColumn<ServicioBanqueteria, String> colEstado;
+    @FXML private TableColumn<ServicioBanqueteria, String> colGarzones;
+    @FXML private TableColumn<ServicioBanqueteria, String> colCosto;
+    @FXML private Label lblCantidad;
+    @FXML private Label lblTotal;
+
+    private final ClienteRepository repoClientes = new ClienteRepository(new ClienteJdbcDAO());
+    private final ServicioRepository repoServicios = new ServicioRepository(new ServicioJdbcDAO());
+
+    @FXML
+    private void initialize() {
+        configurarColumnas();
+        tblServicios.setItems(repoServicios.getServicios());
+
+        repoServicios.getServicios().addListener(
+                (ListChangeListener<ServicioBanqueteria>) cambio -> actualizarIndicadores());
+
+        try {
+            repoClientes.cargar();
+            repoServicios.cargar(repoClientes.getClientes());
+        } catch (PersistenciaException e) {
+            mostrarError("No se pudo conectar con la base de datos. Revisa que MySQL esté encendido.\n"
+                    + e.getMessage());
+        }
+        actualizarIndicadores();
+    }
+
+    private void configurarColumnas() {
+        colCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCodigo()));
+        colTipo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTipo()));
+        colCliente.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCliente().getNombreParaMostrar()));
+        colRut.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCliente().getRut()));
+        colFecha.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getFechaEvento().format(FORMATO_FECHA)));
+        colInvitados.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getCantidadInvitados())));
+        colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
+        colGarzones.setCellValueFactory(d -> {
+            if (d.getValue() instanceof ConGarzones conGarzones) {
+                return new SimpleStringProperty(String.valueOf(conGarzones.calcularGarzones()));
+            }
+            return new SimpleStringProperty("—");
+        });
+        colCosto.setCellValueFactory(d -> new SimpleStringProperty(formatearPesos(d.getValue().calcularCosto())));
+    }
+
+    private void actualizarIndicadores() {
+        lblCantidad.setText(String.valueOf(repoServicios.getServicios().size()));
+        lblTotal.setText(formatearPesos(repoServicios.calcularTotal()));
+    }
 
     @FXML
     private void onNuevo() throws IOException {
@@ -23,5 +91,21 @@ public class PrincipalController {
         ventana.setScene(new Scene(loader.load()));
         ventana.initModality(Modality.APPLICATION_MODAL);
         ventana.showAndWait();
+    }
+
+    static String formatearPesos(int monto) {
+        return "$" + String.format("%,d", monto).replace(',', '.');
+    }
+
+    private void mostrarAviso(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING, mensaje);
+        alerta.setHeaderText(null);
+        alerta.showAndWait();
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.ERROR, mensaje);
+        alerta.setHeaderText("Error");
+        alerta.showAndWait();
     }
 }
