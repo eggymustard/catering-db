@@ -1,0 +1,124 @@
+/* =========================================================
+   BanqueteríaHub - Hoja de estilos (RF7 / I1)
+   Paleta cálida de banquetería: terracota, crema y dorado
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -color-principal: #7A3E2B;
+    -color-principal-claro: #A35A3F;
+    -color-crema: #FBF6EF;
+    -color-dorado: #C9A27E;
+    -color-texto: #3B2A22;
+    -fx-background-color: -color-crema;
+}
+
+/* ---------- Encabezado ---------- */
+.header {
+    -fx-background-color: -color-principal;
+}
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.subtitulo {
+    -fx-text-fill: #F3E3D3;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: -color-dorado;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -color-texto;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #F3E3D3;
+}
+.btn-primario {
+    -fx-background-color: -color-principal;
+    -fx-border-color: -color-principal;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.btn-primario:hover {
+    -fx-background-color: -color-principal-claro;
+}
+.btn-peligro {
+    -fx-border-color: #B23B3B;
+    -fx-text-fill: #B23B3B;
+}
+.btn-peligro:hover {
+    -fx-background-color: #F8E1E1;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .combo-box, .date-picker {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #D9C7B5;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -color-principal;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-border-color: #D9C7B5;
+    -fx-background-radius: 6;
+}
+.table-view .column-header {
+    -fx-background-color: -color-principal;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell:odd {
+    -fx-background-color: #FFFDF9;
+}
+.table-row-cell:selected {
+    -fx-background-color: -color-dorado;
+}
+
+/* ---------- Barra inferior e indicadores ---------- */
+.barra-inferior {
+    -fx-background-color: white;
+}
+.indicador-etiqueta {
+    -fx-text-fill: #7A6A60;
+}
+.indicador-valor {
+    -fx-text-fill: -color-principal;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Formulario ---------- */
+.formulario {
+    -fx-background-color: -color-crema;
+}
+.titulo-formulario {
+    -fx-text-fill: -color-principal;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.titled-pane > .title {
+    -fx-background-color: #F3E3D3;
+}
+.subtitulo-seccion {
+    -fx-text-fill: -color-principal;
+    -fx-font-weight: bold;
+}
+.estado-badge {
+    -fx-background-color: #F3E3D3;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-text-fill: -color-principal;
+}

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="rootPane" prefHeight="680.0" prefWidth="1100.0" styleClass="root-pane"
+<BorderPane fx:id="rootPane" prefHeight="680.0" prefWidth="1100.0" styleClass="root-pane" stylesheets="@estilos.css"
             fx:controller="com.example.cateringdb.controller.PrincipalController"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
