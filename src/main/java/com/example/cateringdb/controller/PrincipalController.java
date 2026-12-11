@@ -5,18 +5,22 @@ import com.example.cateringdb.dao.PersistenciaException;
 import com.example.cateringdb.dao.ServicioJdbcDAO;
 import com.example.cateringdb.modelo.ConGarzones;
 import com.example.cateringdb.modelo.ServicioBanqueteria;
+import com.example.cateringdb.modelo.TipoServicio;
 import com.example.cateringdb.repository.ClienteRepository;
 import com.example.cateringdb.repository.ServicioRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ListChangeListener;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -26,8 +30,11 @@ import java.util.Optional;
 
 public class PrincipalController {
 
+    private static final String TODOS = "Todos";
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
+    @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cmbFiltroTipo;
     @FXML private TableView<ServicioBanqueteria> tblServicios;
     @FXML private TableColumn<ServicioBanqueteria, String> colCodigo;
     @FXML private TableColumn<ServicioBanqueteria, String> colTipo;
@@ -43,12 +50,20 @@ public class PrincipalController {
 
     private final ClienteRepository repoClientes = new ClienteRepository(new ClienteJdbcDAO());
     private final ServicioRepository repoServicios = new ServicioRepository(new ServicioJdbcDAO());
+    private FilteredList<ServicioBanqueteria> filtrados;
 
     @FXML
     private void initialize() {
         configurarColumnas();
-        tblServicios.setItems(repoServicios.getServicios());
+        filtrados = new FilteredList<>(repoServicios.getServicios(), s -> true);
+        tblServicios.setItems(filtrados);
 
+        cmbFiltroTipo.getItems().add(TODOS);
+        cmbFiltroTipo.getItems().addAll(TipoServicio.TODOS);
+        cmbFiltroTipo.setValue(TODOS);
+
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
+        cmbFiltroTipo.valueProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
         repoServicios.getServicios().addListener(
                 (ListChangeListener<ServicioBanqueteria>) cambio -> actualizarIndicadores());
 
@@ -77,6 +92,19 @@ public class PrincipalController {
             return new SimpleStringProperty("—");
         });
         colCosto.setCellValueFactory(d -> new SimpleStringProperty(formatearPesos(d.getValue().calcularCosto())));
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
+        String tipo = cmbFiltroTipo.getValue();
+        filtrados.setPredicate(servicio -> {
+            boolean coincideTipo = tipo == null || TODOS.equals(tipo) || servicio.getTipo().equals(tipo);
+            boolean coincideTexto = texto.isEmpty()
+                    || servicio.getCodigo().toLowerCase().contains(texto)
+                    || servicio.getCliente().getRut().toLowerCase().contains(texto)
+                    || servicio.getCliente().getNombreParaMostrar().toLowerCase().contains(texto);
+            return coincideTipo && coincideTexto;
+        });
     }
 
     private void actualizarIndicadores() {
