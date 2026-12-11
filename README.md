@@ -10,7 +10,7 @@ DAO/Repository y persistencia en MySQL.
 | --- | --- | --- |
 | JDK | **21** | El código usa Java 21 (`pom.xml`); con 17 no compila |
 | Maven | 3.9+ | O usa el wrapper incluido: `./mvnw` |
-| MySQL | 8.0+ | Requerido a partir de la issue #1 (ConexionBD) |
+| MySQL | 8.0+ | O MariaDB 10.4+ (ambos vienen con XAMPP) |
 
 ### Dejar Java listo (una sola vez por equipo)
 
@@ -67,3 +67,33 @@ También se puede usar Maven directamente: `mvn clean compile` funciona en cualq
 
 Cada tarea se hace en su propia rama y se integra con Pull Request revisado por el otro integrante.
 Convenciones de ramas, commits y PR en [docs/flujo-git.md](docs/flujo-git.md).
+
+## Base de datos (XAMPP)
+
+1. Abrir **XAMPP Control Panel** y presionar **Start** en **MySQL** y **Apache**.
+2. Entrar a `http://localhost/phpmyadmin` → pestaña **Importar** → elegir `database/banqueteria.sql` → **Continuar**.
+   Se crea la base `banqueteria` con sus 7 tablas y datos de prueba ficticios (3 clientes y 5 servicios).
+3. Ejecutar la clase `com.example.cateringdb.Launcher`.
+
+La conexión usa el usuario `root` sin contraseña, que es la configuración por defecto de XAMPP. Si tu MySQL usa otra
+clave, cámbiala en `conexion/ConexionBD.java` solo en tu equipo y no la subas al repositorio.
+
+El modelo entidad-relación está en [docs/mer.png](docs/mer.png). Cada clase del modelo tiene su tabla: las tablas hijas
+(`cliente_persona`, `cliente_empresa`, `coctel`, `buffet`, `menu_servido`) usan la misma clave que su tabla padre.
+
+## Estructura
+
+| Paquete | Contenido |
+| --- | --- |
+| `modelo` | `ServicioBanqueteria` (abstracta) con `Coctel`, `Buffet` y `MenuServido`; `Cliente` (abstracta) con `ClientePersona` y `ClienteEmpresa`; interfaz `ConGarzones`; listas de opciones (`TipoServicio`, `EstadoServicio`, `Comuna`, `TipoBocado`, `TipoMenu`) |
+| `dao` | Interfaces `ServicioDAO` y `ClienteDAO`, sus implementaciones JDBC y `PersistenciaException` |
+| `repository` | `ServicioRepository` y `ClienteRepository`: listas observables y reglas del negocio |
+| `controller` | `PrincipalController` y `FormularioServicioController` |
+| `conexion` | `ConexionBD`: datos de conexión a MySQL |
+| `database/` | Script SQL de la base de datos |
+| `docs/` | Modelo entidad-relación y flujo de Git |
+
+## Integrantes
+
+- Gaspar Román ([gaspar67](https://github.com/gaspar67))
+- Benjamín Cornejo ([eggymustard](https://github.com/eggymustard))
