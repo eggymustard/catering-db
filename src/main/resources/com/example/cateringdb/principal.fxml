@@ -96,10 +96,10 @@
                   </Label>
                   <Label fx:id="lblTotal" styleClass="indicador-valor" text="\$0" />
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" text="Avanzar estado" />
-                  <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar" />
-                  <Button fx:id="btnEliminar" mnemonicParsing="false" styleClass="btn-peligro"
-                          text="Eliminar" />
+                   <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" text="Avanzar estado" />
+                   <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="Editar" />
+                   <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" styleClass="btn-peligro"
+                           text="Eliminar" />
                </children>
                <padding>
                   <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />

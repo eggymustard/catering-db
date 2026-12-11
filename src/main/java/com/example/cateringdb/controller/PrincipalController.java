@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -21,6 +22,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 public class PrincipalController {
 
@@ -83,17 +85,74 @@ public class PrincipalController {
     }
 
     @FXML
-    private void onNuevo() throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                PrincipalController.class.getResource("/com/example/cateringdb/formulario-servicio.fxml"));
-        Scene escena = new Scene(loader.load());
-        FormularioServicioController controlador = loader.getController();
-        controlador.inicializar(repoServicios, repoClientes, null);
-        Stage ventana = new Stage();
-        ventana.setTitle("Registrar servicio");
-        ventana.setScene(escena);
-        ventana.initModality(Modality.APPLICATION_MODAL);
-        ventana.showAndWait();
+    private void onNuevo() {
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void onEditar() {
+        ServicioBanqueteria seleccionado = tblServicios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAviso("Selecciona un servicio de la tabla para editarlo.");
+            return;
+        }
+        abrirFormulario(seleccionado);
+    }
+
+    @FXML
+    private void onEliminar() {
+        ServicioBanqueteria seleccionado = tblServicios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAviso("Selecciona un servicio de la tabla para eliminarlo.");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Seguro que deseas eliminar el servicio " + seleccionado.getCodigo() + "?",
+                ButtonType.YES, ButtonType.NO);
+        confirmacion.setHeaderText("Eliminar servicio");
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.YES) {
+            try {
+                repoServicios.eliminar(seleccionado);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+            }
+        }
+    }
+
+    @FXML
+    private void onAvanzarEstado() {
+        ServicioBanqueteria seleccionado = tblServicios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAviso("Selecciona un servicio de la tabla para avanzar su estado.");
+            return;
+        }
+        try {
+            repoServicios.avanzarEstado(seleccionado);
+        } catch (IllegalArgumentException e) {
+            mostrarAviso(e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    private void abrirFormulario(ServicioBanqueteria servicioAEditar) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    PrincipalController.class.getResource("/com/example/cateringdb/formulario-servicio.fxml"));
+            Scene escena = new Scene(loader.load());
+            FormularioServicioController formulario = loader.getController();
+            formulario.inicializar(repoServicios, repoClientes, servicioAEditar);
+
+            Stage ventana = new Stage();
+            ventana.setTitle(servicioAEditar == null ? "Registrar servicio" : "Editar servicio");
+            ventana.setScene(escena);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+            tblServicios.refresh();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir el formulario: " + e.getMessage());
+        }
     }
 
     static String formatearPesos(int monto) {
