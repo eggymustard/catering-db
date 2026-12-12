@@ -23,7 +23,7 @@
          <children>
             <VBox spacing="2.0" styleClass="header">
                <children>
-                  <Label fx:id="lblTitulo" styleClass="titulo" text="BanqueteríaHub" />
+                  <Label fx:id="lblTitulo" styleClass="titulo" text="catering-db" />
                   <Label fx:id="lblSubtitulo" styleClass="subtitulo" text="Gestión de servicios de banquetería" />
                </children>
                <padding>
