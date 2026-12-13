@@ -1,181 +1,148 @@
+/* =========================================================
+   BanqueteríaHub - Hoja de estilos (RF7 / I1)
+   Paleta cálida de banquetería: terracota, crema y dorado
+   ========================================================= */
+
 .root {
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 13px;
-    -color-principal: #B9806F;
-    -color-principal-hover: #A56F5F;
+    -color-principal: #A87F6E;
+    -color-principal-claro: #C09A8A;
     -color-crema: #FDFAF8;
-    -color-superficie: #FFFFFF;
-    -color-encabezado: #F7E8E1;
-    -color-borde: #ECDFD9;
+    -color-dorado: #E4CBB9;
     -color-texto: #4A3A35;
-    -color-texto-suave: #8E7C75;
-    -color-seleccion: #F3D8CC;
     -fx-background-color: -color-crema;
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
     -fx-accent: -color-principal;
 }
 
+/* ---------- Encabezado ---------- */
 .header {
-    -fx-background-color: -color-encabezado;
-    -fx-border-color: transparent transparent -color-borde transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: -color-principal;
 }
-
 .titulo {
-    -fx-text-fill: -color-texto;
+    -fx-text-fill: white;
     -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
-
 .subtitulo {
-    -fx-text-fill: -color-texto-suave;
+    -fx-text-fill: #F7E9E1;
     -fx-font-size: 13px;
 }
 
+/* ---------- Botones ---------- */
 .button {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: white;
+    -fx-border-color: -color-dorado;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
     -fx-text-fill: -color-texto;
     -fx-padding: 6 14 6 14;
     -fx-cursor: hand;
 }
-
 .button:hover {
-    -fx-background-color: #FBF2EE;
+    -fx-background-color: #F3E3D3;
 }
-
 .btn-primario {
     -fx-background-color: -color-principal;
     -fx-border-color: -color-principal;
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
-
 .btn-primario:hover {
-    -fx-background-color: -color-principal-hover;
-    -fx-border-color: -color-principal-hover;
+    -fx-background-color: -color-principal-claro;
 }
-
 .btn-peligro {
-    -fx-border-color: #DDA9A9;
-    -fx-text-fill: #B25D5D;
+    -fx-border-color: #B23B3B;
+    -fx-text-fill: #B23B3B;
 }
-
 .btn-peligro:hover {
-    -fx-background-color: #FDF0F0;
+    -fx-background-color: #F8E1E1;
 }
 
+/* ---------- Campos ---------- */
 .text-field, .combo-box, .date-picker {
-    -fx-background-color: -color-superficie;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-border-color: -color-borde;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #D9C7B5;
 }
-
 .text-field:focused, .combo-box:focused {
     -fx-border-color: -color-principal;
 }
 
+/* ---------- Tabla ---------- */
 .table-view {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde;
-    -fx-background-radius: 8;
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
+    -fx-border-color: #D9C7B5;
+    -fx-background-radius: 6;
 }
-
 .table-view .column-header {
-    -fx-background-color: #F2E2DB;
+    -fx-background-color: -color-principal;
 }
-
 .table-view .column-header .label {
-    -fx-text-fill: -color-texto;
+    -fx-text-fill: white;
     -fx-font-weight: bold;
 }
-
-.table-view .table-cell {
-    -fx-text-fill: -color-texto;
-}
-
-.table-view .table-row-cell {
-    -fx-background-insets: 0;
-    -fx-border-width: 0;
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-}
-
 .table-row-cell:odd {
-    -fx-background-color: #FFFBFA;
+    -fx-background-color: #FFFDF9;
 }
-
-.table-row-cell.estado-cotizado {
-    -fx-background-color: #FBF4EF;
-}
-
-.table-row-cell.estado-confirmado {
-    -fx-background-color: #EFF4F8;
-}
-
-.table-row-cell.estado-preparacion {
-    -fx-background-color: #FCF3E6;
-}
-
-.table-row-cell.estado-realizado {
-    -fx-background-color: #EBF2EB;
-}
-
 .table-view .table-row-cell:filled:selected,
-.table-view .table-row-cell:filled:focused:selected,
-.table-view .table-row-cell:filled:selected:focused {
-    -fx-background-color: -color-seleccion;
+.table-view .table-row-cell:filled:focused:selected {
+    -fx-background-color: #F3D8CC;
 }
 
-.table-view .table-row-cell:selected .table-cell {
+.table-view .table-row-cell:filled:selected .table-cell {
     -fx-text-fill: -color-texto;
-    -fx-font-weight: bold;
 }
 
+/* ---------- Barra inferior e indicadores ---------- */
 .barra-inferior {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
+    -fx-background-color: white;
 }
-
 .indicador-etiqueta {
-    -fx-text-fill: -color-texto-suave;
+    -fx-text-fill: #7A6A60;
 }
-
 .indicador-valor {
     -fx-text-fill: -color-principal;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
+/* ---------- Formulario ---------- */
 .formulario {
     -fx-background-color: -color-crema;
 }
-
 .titulo-formulario {
     -fx-text-fill: -color-principal;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
-
 .titled-pane > .title {
-    -fx-background-color: #F7EAE4;
+    -fx-background-color: #F3E3D3;
 }
-
 .subtitulo-seccion {
     -fx-text-fill: -color-principal;
     -fx-font-weight: bold;
 }
-
 .estado-badge {
-    -fx-background-color: #F7EAE4;
+    -fx-background-color: #F3E3D3;
     -fx-background-radius: 10;
     -fx-padding: 2 10 2 10;
     -fx-text-fill: -color-principal;
+}
+
+.table-row-cell.estado-cotizado {
+    -fx-background-color: #FBF6EF;
+}
+
+.table-row-cell.estado-confirmado {
+    -fx-background-color: #E7F0F6;
+}
+
+.table-row-cell.estado-preparacion {
+    -fx-background-color: #FCF1DC;
+}
+
+.table-row-cell.estado-realizado {
+    -fx-background-color: #E4F1E4;
 }
