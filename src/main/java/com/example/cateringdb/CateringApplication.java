@@ -12,7 +12,7 @@ public class CateringApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(CateringApplication.class.getResource("principal.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("catering-db - Gestión de servicios");
+        stage.setTitle("Catering DataBase");
         stage.setScene(scene);
         stage.show();
     }
