@@ -122,3 +122,19 @@
     -fx-padding: 2 10 2 10;
     -fx-text-fill: -color-principal;
 }
+
+.table-row-cell.estado-cotizado {
+    -fx-background-color: #FBF6EF;
+}
+
+.table-row-cell.estado-confirmado {
+    -fx-background-color: #E7F0F6;
+}
+
+.table-row-cell.estado-preparacion {
+    -fx-background-color: #FCF1DC;
+}
+
+.table-row-cell.estado-realizado {
+    -fx-background-color: #E4F1E4;
+}

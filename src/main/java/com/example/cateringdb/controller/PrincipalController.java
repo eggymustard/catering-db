@@ -4,6 +4,7 @@ import com.example.cateringdb.dao.ClienteJdbcDAO;
 import com.example.cateringdb.dao.PersistenciaException;
 import com.example.cateringdb.dao.ServicioJdbcDAO;
 import com.example.cateringdb.modelo.ConGarzones;
+import com.example.cateringdb.modelo.EstadoServicio;
 import com.example.cateringdb.modelo.ServicioBanqueteria;
 import com.example.cateringdb.modelo.TipoServicio;
 import com.example.cateringdb.repository.ClienteRepository;
@@ -19,6 +20,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
@@ -58,6 +60,18 @@ public class PrincipalController {
         filtrados = new FilteredList<>(repoServicios.getServicios(), s -> true);
         tblServicios.setItems(filtrados);
 
+        tblServicios.setRowFactory(tabla -> new TableRow<>() {
+            @Override
+            protected void updateItem(ServicioBanqueteria servicio, boolean vacio) {
+                super.updateItem(servicio, vacio);
+                getStyleClass().removeAll("estado-cotizado", "estado-confirmado",
+                        "estado-preparacion", "estado-realizado");
+                if (!vacio && servicio != null) {
+                    getStyleClass().add(clasePorEstado(servicio.getEstado()));
+                }
+            }
+        });
+
         cmbFiltroTipo.getItems().add(TODOS);
         cmbFiltroTipo.getItems().addAll(TipoServicio.TODOS);
         cmbFiltroTipo.setValue(TODOS);
@@ -92,6 +106,15 @@ public class PrincipalController {
             return new SimpleStringProperty("—");
         });
         colCosto.setCellValueFactory(d -> new SimpleStringProperty(formatearPesos(d.getValue().calcularCosto())));
+    }
+
+    private String clasePorEstado(String estado) {
+        return switch (estado) {
+            case EstadoServicio.CONFIRMADO -> "estado-confirmado";
+            case EstadoServicio.EN_PREPARACION -> "estado-preparacion";
+            case EstadoServicio.REALIZADO -> "estado-realizado";
+            default -> "estado-cotizado";
+        };
     }
 
     private void aplicarFiltro() {
